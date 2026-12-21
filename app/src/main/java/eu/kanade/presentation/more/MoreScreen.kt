@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.outlined.Label
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.GetApp
 import androidx.compose.material.icons.outlined.Info
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.vectorResource
+import eu.kanade.domain.auth.model.AuthState
 import eu.kanade.domain.ui.model.NavStyle
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
@@ -32,6 +34,8 @@ import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
 fun MoreScreen(
+    authState: AuthState,
+    onClickAccount: () -> Unit,
     downloadQueueStateProvider: () -> DownloadQueueState,
     downloadedOnly: Boolean,
     onDownloadedOnlyChange: (Boolean) -> Unit,
@@ -57,6 +61,22 @@ fun MoreScreen(
             item {
                 LogoHeader()
             }
+            item {
+                val signedIn = authState as? AuthState.SignedIn
+                TextPreferenceWidget(
+                    title = signedIn?.user?.displayName?.ifBlank { null }
+                        ?: signedIn?.user?.email
+                        ?: "Sign in / Sign up",
+                    subtitle = if (signedIn != null) {
+                        signedIn.user.email
+                    } else {
+                        "Local account (ready for cloud sync)"
+                    },
+                    icon = Icons.Outlined.AccountCircle,
+                    onPreferenceClick = onClickAccount,
+                )
+            }
+            item { HorizontalDivider() }
             item {
                 SwitchPreferenceWidget(
                     title = stringResource(MR.strings.label_downloaded_only),

@@ -47,6 +47,10 @@ class OnboardingScreen : Screen() {
                 SearchableSettings.highlightKey = restoreSettingKey
                 navigator.push(SettingsScreen(SettingsScreen.Destination.DataAndStorage))
             },
+            onSignInToSync = {
+                finishOnboarding()
+                navigator.push(AuthScreen())
+            },
         )
     }
 }

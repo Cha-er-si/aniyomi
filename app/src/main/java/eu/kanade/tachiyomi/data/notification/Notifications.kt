@@ -82,6 +82,14 @@ object Notifications {
     const val ID_HTTP_SERVER = -901
 
     /**
+     * Notification channel and ids used for cloud sync
+     */
+    const val CHANNEL_CLOUD_SYNC_PROGRESS = "cloud_sync_progress_channel"
+    const val ID_CLOUD_SYNC_PROGRESS = -1001
+    const val CHANNEL_CLOUD_SYNC_COMPLETE = "cloud_sync_complete_channel"
+    const val ID_CLOUD_SYNC_COMPLETE = -1002
+
+    /**
      * Notification channel and ids used for app and extension updates.
      */
     private const val GROUP_APK_UPDATES = "group_apk_updates"
@@ -182,6 +190,14 @@ object Notifications {
                 },
                 buildNotificationChannel(CHANNEL_HTTP_SERVER, IMPORTANCE_LOW) {
                     setName(context.stringResource(AYMR.strings.pref_http_server_name))
+                    setShowBadge(false)
+                },
+                buildNotificationChannel(CHANNEL_CLOUD_SYNC_PROGRESS, IMPORTANCE_LOW) {
+                    setName("Cloud sync progress")
+                    setShowBadge(false)
+                },
+                buildNotificationChannel(CHANNEL_CLOUD_SYNC_COMPLETE, IMPORTANCE_DEFAULT) {
+                    setName("Cloud sync complete")
                     setShowBadge(false)
                 },
                 buildNotificationChannel(CHANNEL_APP_UPDATE, IMPORTANCE_DEFAULT) {

@@ -2,7 +2,9 @@ package eu.kanade.tachiyomi.di
 
 import android.app.Application
 import aniyomi.core.common.torrent.TorrentPreferences
+import eu.kanade.domain.auth.service.AuthPreferences
 import eu.kanade.domain.base.BasePreferences
+import eu.kanade.domain.sync.service.SyncPreferences
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.domain.track.service.TrackPreferences
 import eu.kanade.domain.ui.UiPreferences
@@ -92,6 +94,12 @@ class PreferenceModule(val app: Application) : InjektModule {
         }
         addSingletonFactory {
             BasePreferences(app, get())
+        }
+        addSingletonFactory {
+            AuthPreferences(get())
+        }
+        addSingletonFactory {
+            SyncPreferences(get())
         }
     }
 }

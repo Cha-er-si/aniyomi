@@ -47,9 +47,23 @@ object FetchTypeColumnAdapter : ColumnAdapter<FetchType, Long> {
     override fun encode(value: FetchType): Long = value.ordinal.toLong()
 }
 
+private val memoJson = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
+
 object MemoColumnAdapter : ColumnAdapter<JsonObject, ByteArray> {
     override fun decode(databaseValue: ByteArray): JsonObject {
-        return Json.decodeFromString<JsonObject>(databaseValue.decodeToString())
+        return try {
+            val jsonString = databaseValue.decodeToString().trimEnd('\u0000', ' ')
+            if (jsonString.isBlank() || jsonString == "{}") {
+                JsonObject(emptyMap())
+            } else {
+                memoJson.decodeFromString<JsonObject>(jsonString)
+            }
+        } catch (_: Exception) {
+            JsonObject(emptyMap())
+        }
     }
 
     override fun encode(value: JsonObject): ByteArray {

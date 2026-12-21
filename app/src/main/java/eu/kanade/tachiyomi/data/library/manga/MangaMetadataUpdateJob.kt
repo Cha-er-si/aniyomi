@@ -15,6 +15,7 @@ import eu.kanade.domain.entries.manga.model.copyFrom
 import eu.kanade.domain.entries.manga.model.toSManga
 import eu.kanade.tachiyomi.data.cache.MangaCoverCache
 import eu.kanade.tachiyomi.data.notification.Notifications
+import eu.kanade.tachiyomi.source.manga.getMangaUpdate
 import eu.kanade.tachiyomi.util.prepUpdateCover
 import eu.kanade.tachiyomi.util.system.isRunning
 import eu.kanade.tachiyomi.util.system.workManager
@@ -120,13 +121,15 @@ class MangaMetadataUpdateJob(private val context: Context, workerParams: WorkerP
                                 ) {
                                     val source = sourceManager.get(manga.source) ?: return@withUpdateNotification
                                     try {
-                                        val networkManga = source.getMangaDetails(manga.toSManga())
-                                        val updatedManga = manga.prepUpdateCover(coverCache, networkManga, true)
-                                            .copyFrom(networkManga)
-                                        try {
-                                            updateManga.await(updatedManga.toMangaUpdate())
-                                        } catch (e: Exception) {
-                                            logcat(LogPriority.ERROR) { "Manga doesn't exist anymore" }
+                                        val (networkManga, _) = source.getMangaUpdate(manga.toSManga(), fetchDetails = true, fetchChapters = false)
+                                        if (networkManga != null) {
+                                            val updatedManga = manga.prepUpdateCover(coverCache, networkManga, true)
+                                                .copyFrom(networkManga)
+                                            try {
+                                                updateManga.await(updatedManga.toMangaUpdate())
+                                            } catch (e: Exception) {
+                                                logcat(LogPriority.ERROR) { "Manga doesn't exist anymore" }
+                                            }
                                         }
                                     } catch (e: Throwable) {
                                         // Ignore errors and continue

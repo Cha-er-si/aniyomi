@@ -81,3 +81,7 @@
 
 # XmlUtil
 -keep public enum nl.adaptivity.xmlutil.EventType { *; }
+
+# Zstd JNI (used by OkHttp CompressionInterceptor / zstd-kmp)
+-keep class com.squareup.zstd.** { *; }
+-keep class okhttp3.zstd.** { *; }

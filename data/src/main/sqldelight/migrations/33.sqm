@@ -1,0 +1,4 @@
+import kotlinx.serialization.json.JsonObject;
+
+ALTER TABLE mangas ADD COLUMN memo BLOB NOT NULL DEFAULT X'7B7D';
+ALTER TABLE chapters ADD COLUMN memo BLOB NOT NULL DEFAULT X'7B7D';

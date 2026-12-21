@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,6 +21,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 
 internal class GuidesStep(
     private val onRestoreBackup: () -> Unit,
+    private val onSignInToSync: () -> Unit,
 ) : OnboardingStep {
 
     override val isComplete: Boolean = true
@@ -52,6 +54,12 @@ internal class GuidesStep(
             ) {
                 Text(stringResource(MR.strings.pref_restore_backup))
             }
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onSignInToSync,
+            ) {
+                Text("Sign in to sync")
+            }
         }
     }
 }
@@ -64,6 +72,7 @@ private fun GuidesStepPreview() {
     TachiyomiPreviewTheme {
         GuidesStep(
             onRestoreBackup = {},
+            onSignInToSync = {},
         ).Content()
     }
 }
