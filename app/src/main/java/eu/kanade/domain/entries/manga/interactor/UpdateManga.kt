@@ -72,7 +72,6 @@ class UpdateManga(
                 status = remoteManga.status.toLong(),
                 updateStrategy = remoteManga.update_strategy,
                 initialized = true,
-                memo = remoteManga.memo,
             ),
         )
     }

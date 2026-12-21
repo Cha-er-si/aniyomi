@@ -1,11 +1,5 @@
 package eu.kanade.domain
 
-import eu.kanade.domain.auth.repository.AuthRepository
-import eu.kanade.domain.auth.repository.SupabaseAuthRepository
-import eu.kanade.domain.sync.CloudSyncNotifier
-import eu.kanade.domain.sync.interactor.CloudSyncManager
-import eu.kanade.domain.sync.repository.CloudSyncRepository
-import eu.kanade.domain.sync.repository.SupabaseRestSyncRepository
 import eu.kanade.domain.download.anime.interactor.DeleteEpisodeDownload
 import eu.kanade.domain.download.manga.interactor.DeleteChapterDownload
 import eu.kanade.domain.entries.anime.interactor.SetAnimeViewerFlags
@@ -214,10 +208,6 @@ import uy.kohesive.injekt.api.get
 class DomainModule : InjektModule {
 
     override fun InjektRegistrar.registerInjectables() {
-        addSingletonFactory<AuthRepository> { SupabaseAuthRepository(get(), get()) }
-        addSingletonFactory<CloudSyncRepository> { SupabaseRestSyncRepository(get()) }
-        addSingletonFactory { CloudSyncNotifier(get<android.app.Application>()) }
-        addSingletonFactory { CloudSyncManager(get(), get(), get(), get(), get(), get(), get()) }
         addSingletonFactory<AnimeCategoryRepository> { AnimeCategoryRepositoryImpl(get()) }
         addFactory { GetAnimeCategories(get()) }
         addFactory { GetVisibleAnimeCategories(get()) }

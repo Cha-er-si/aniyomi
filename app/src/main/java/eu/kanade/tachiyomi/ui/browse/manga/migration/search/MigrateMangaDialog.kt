@@ -29,7 +29,6 @@ import eu.kanade.tachiyomi.data.download.manga.MangaDownloadManager
 import eu.kanade.tachiyomi.data.track.EnhancedMangaTracker
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.source.MangaSource
-import eu.kanade.tachiyomi.source.manga.getMangaUpdate
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.ui.browse.manga.migration.MangaMigrationFlags
 import kotlinx.coroutines.flow.update
@@ -184,14 +183,14 @@ internal class MigrateMangaDialogScreenModel(
         mutableState.update { it.copy(isMigrating = true) }
 
         try {
-            val (_, chapters) = source.getMangaUpdate(newManga.toSManga(), fetchDetails = false, fetchChapters = true)
+            val chapters = source.getChapterList(newManga.toSManga())
 
             migrateMangaInternal(
                 oldSource = prevSource,
                 newSource = source,
                 oldManga = oldManga,
                 newManga = newManga,
-                sourceChapters = chapters.orEmpty(),
+                sourceChapters = chapters,
                 replace = replace,
                 flags = flags,
             )

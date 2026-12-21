@@ -2,8 +2,6 @@ import mihon.buildlogic.Config
 import mihon.buildlogic.getBuildTime
 import mihon.buildlogic.getCommitCount
 import mihon.buildlogic.getGitSha
-import java.io.FileInputStream
-import java.util.Properties
 
 plugins {
     id("mihon.android.application")
@@ -21,22 +19,13 @@ android {
     defaultConfig {
         applicationId = "xyz.jmir.tachiyomi.mi"
 
-        versionCode = 132
-        versionName = "0.19.0.1"
+        versionCode = 131
+        versionName = "0.18.1.2"
 
         buildConfigField("String", "COMMIT_COUNT", "\"${getCommitCount()}\"")
         buildConfigField("String", "COMMIT_SHA", "\"${getGitSha()}\"")
         buildConfigField("String", "BUILD_TIME", "\"${getBuildTime(useLastCommitTime = false)}\"")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
-
-        val localProperties = Properties()
-        rootProject.file("local.properties")
-            .takeIf { it.exists() }
-            ?.let { FileInputStream(it).use(localProperties::load) }
-        val supabaseUrl = localProperties.getProperty("SUPABASE_URL", "").trim().trimEnd('/')
-        val supabaseAnonKey = localProperties.getProperty("SUPABASE_ANON_KEY", "").trim()
-        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
 
         // Put these fields in acra.properties
         // val acraProperties = Properties()

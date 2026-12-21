@@ -3,7 +3,6 @@
 package eu.kanade.tachiyomi.source.model
 
 import java.io.Serializable
-import kotlinx.serialization.json.JsonObject
 
 interface SChapter : Serializable {
 
@@ -17,26 +16,12 @@ interface SChapter : Serializable {
 
     var scanlator: String?
 
-    /**
-     * Extra metadata associated with the chapter.
-     *
-     * The JSON object is not visible to users and intended for internal or source-specific
-     * purposes. Apps may define their own namespaced keys (e.g., `"aniyomi.*"`) for sources to populate.
-     *
-     * This allows apps to attach and ask for custom information without affecting the visible
-     * chapter data.
-     *
-     * @since extensions-lib 17
-     */
-    var memo: JsonObject
-
     fun copyFrom(other: SChapter) {
         name = other.name
         url = other.url
         date_upload = other.date_upload
         chapter_number = other.chapter_number
         scanlator = other.scanlator
-        memo = other.memo
     }
 
     companion object {
